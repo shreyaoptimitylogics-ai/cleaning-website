@@ -72,7 +72,7 @@ export default function FAQ() {
                         <div className="my-4 flex flex-wrap gap-2 sm:my-5">
                             {categories.map((c) => (
                                 <button key={c} aria-pressed={cat === c} onClick={() => { setCat(c); setLimit(5); }}
-                                        className={`rounded-full px-3.5 py-1.5 text-xs transition sm:px-5 sm:py-2 sm:text-sm ${cat === c ? "bg-brand font-semibold text-white" : "bg-emerald-50 text-brand hover:bg-emerald-100"}`}>
+                                        className={`rounded-full cursor-pointer px-3.5 py-1.5 text-xs transition sm:px-5 sm:py-2 sm:text-sm ${cat === c ? "bg-brand font-semibold text-white" : "bg-emerald-50 text-brand hover:bg-emerald-100"}`}>
                                     {c}
                                 </button>
                             ))}

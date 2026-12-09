@@ -50,7 +50,7 @@ export default function Contact() {
                             </select></div>
                         <div><label htmlFor="c-msg" className={label}>Message</label>
                             <textarea id="c-msg" name="message" required rows={4} placeholder="How can we help?" className={`${field} resize-none`} /></div>
-                        <button className="w-full rounded-full bg-brand py-4 font-semibold text-white transition hover:opacity-90">
+                        <button className="w-full rounded-full cursor-pointer bg-brand py-4 font-semibold text-white transition hover:opacity-90">
                             {sent ? "✓ Done" : "Send message"}
                         </button>
                         <p role="status" className="text-center text-xs text-gray-600">

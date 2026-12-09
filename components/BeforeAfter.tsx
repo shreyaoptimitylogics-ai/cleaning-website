@@ -50,7 +50,7 @@ export default function BeforeAfter() {
                 <div className="mt-4 inline-flex gap-1 rounded-full bg-emerald-50 p-1" role="group" aria-label="Choose view">
                     {modes.map(([label, v]) => (
                         <button key={label} aria-pressed={pos === v} onClick={() => setPos(v)}
-                                className={`rounded-full px-4 py-2 text-sm font-semibold transition ${pos === v ? "bg-brand text-white" : "text-brand"}`}>
+                                className={`rounded-full px-4 py-2 cursor-pointer text-sm font-semibold transition ${pos === v ? "bg-brand text-white" : "text-brand"}`}>
                             {label}
                         </button>
                     ))}

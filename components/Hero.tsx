@@ -103,7 +103,7 @@ export default function Hero() {
                         Wipe the screen to see the shine
                     </p>
                     <button type="button" onClick={() => { const c = canvasRef.current; c?.getContext("2d")?.clearRect(0, 0, c.width, c.height); }}
-                            className="rounded-full border border-white/40 bg-black/40 px-3 py-2 text-xs motion-reduce:hidden sm:px-4 sm:text-sm">
+                            className="rounded-full border border-white/40 bg-black/40 px-3 py-2 text-xs motion-reduce:hidden sm:px-4 sm:text-sm cursor-pointer">
                         Clear the glass
                     </button>
                 </div>

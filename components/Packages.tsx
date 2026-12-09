@@ -21,7 +21,7 @@ export default function Packages() {
                     {site.services.map((s, i) => (
                         <button key={s.title} type="button" aria-pressed={service === i}
                                 onClick={() => setQuote({ service: i, freq: 0 })}
-                                className={`rounded-full border px-4 py-2 text-xs font-semibold transition sm:text-sm ${service === i ? "border-brand bg-brand text-white shadow-lg" : "border-emerald-200 text-brand hover:bg-emerald-50"}`}>
+                                className={`rounded-full border px-4 py-2 cursor-pointer text-xs font-semibold transition sm:text-sm ${service === i ? "border-brand bg-brand text-white shadow-lg" : "border-emerald-200 text-brand hover:bg-emerald-50"}`}>
                             {s.title}
                         </button>
                     ))}
@@ -30,7 +30,7 @@ export default function Packages() {
                 <div className="mx-auto mt-6 flex w-full max-w-sm gap-1 rounded-full bg-emerald-50 p-1">
                     {svc.frequencies.map((f, i) => (
                         <button key={f.label} aria-pressed={activeFreq === i} onClick={() => setQuote({ freq: i })}
-                                className={`flex-1 rounded-full px-1 py-2.5 text-xs font-semibold transition sm:text-sm ${activeFreq === i ? "bg-brand text-white shadow-lg" : "text-brand"}`}>
+                                className={`flex-1 cursor-pointer rounded-full px-1 py-2.5 text-xs font-semibold transition sm:text-sm ${activeFreq === i ? "bg-brand text-white shadow-lg" : "text-brand"}`}>
                             {f.label}
                             {f.off > 0 && <span className="ml-1 text-xs opacity-80">-{f.off}%</span>}
                         </button>

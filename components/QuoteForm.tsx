@@ -30,7 +30,7 @@ export default function QuoteForm() {
         setQuote({ added: q.added.includes(name) ? q.added.filter((x) => x !== name) : [...q.added, name] });
 
     const pill = (on: boolean) =>
-        `rounded-2xl border px-2 py-3 text-sm transition sm:px-4 ${on ? "border-mint bg-mint text-brand" : "border-white/20 hover:bg-white/10"}`;
+        `cursor-pointer disabled:cursor-not-allowed rounded-2xl border px-2 py-3 text-sm transition sm:px-4 ${on ? "border-mint bg-mint text-brand" : "border-white/20 hover:bg-white/10"}`;
     const heading = "mb-4 mt-10 text-lg font-semibold";
     const row = "flex justify-between gap-3";
 
@@ -46,7 +46,7 @@ export default function QuoteForm() {
                         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                             {site.services.map((s, i) => (
                                 <button key={s.title} aria-pressed={q.service === i} onClick={() => setQuote({ service: i })}
-                                        className={`relative h-28 overflow-hidden rounded-2xl text-left transition sm:h-32 ${q.service === i ? "scale-105 ring-4 ring-mint" : "opacity-60 hover:opacity-100"}`}>
+                                        className={`relative h-28 cursor-pointer overflow-hidden rounded-2xl text-left transition sm:h-32 ${q.service === i ? "scale-105 ring-4 ring-mint" : "opacity-60 hover:opacity-100"}`}>
                                     <img src={images.services[i]} alt={s.imageAlt} className="absolute inset-0 h-full w-full object-cover" />
                                     <span className="absolute inset-0 flex items-end bg-gradient-to-t from-black/90 to-transparent p-3 text-sm font-semibold">{s.title}</span>
                                 </button>
@@ -64,7 +64,7 @@ export default function QuoteForm() {
 
                         <h3 className={heading}>3. {svc.roomLabel}: <span className="text-mint">{rooms}</span></h3>
                         <input type="range" min={1} max={svc.maxRooms} value={rooms} aria-label={`Number of ${svc.roomLabel.toLowerCase()}`}
-                               onChange={(e) => setQuote({ rooms: Number(e.target.value) })} className="w-full accent-[#a7f3d0]" />
+                               onChange={(e) => setQuote({ rooms: Number(e.target.value) })} className="w-full cursor-pointer accent-[#a7f3d0]" />
                         <p className="mt-2 text-xs text-white/70">First {svc.roomUnit} included. Each extra {svc.roomUnit} adds {money(svc.perRoom)}.</p>
 
                         <h3 className={heading}>4. How often?</h3>
@@ -110,7 +110,7 @@ export default function QuoteForm() {
                         <p className="mt-3 text-xs text-gray-600">Final price depends on size and condition. Discounts apply to cleaning, not extras.</p>
 
                         <button onClick={() => setConf({ key, id: `REQ-${Math.random().toString(36).slice(2, 6).toUpperCase()}` })}
-                                className="mt-6 w-full rounded-full bg-brand py-4 font-semibold text-white transition hover:scale-105">
+                                className="mt-6 w-full cursor-pointer rounded-full bg-brand py-4 font-semibold text-white transition hover:scale-105">
                             Request a quote ✨
                         </button>
                         <div role="status" aria-live="polite">
