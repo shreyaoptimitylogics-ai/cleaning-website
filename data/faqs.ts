@@ -1,0 +1,15 @@
+export const faqs = [
+    { cat: "Service", q: "Do I need to provide supplies?", a: "No, we bring basic supplies and equipment." },
+    { cat: "Service", q: "How long does a cleaning take?", a: "About 2–3 hours for a 2-room home. It depends on size and condition." },
+    { cat: "Service", q: "Do you clean offices?", a: "Yes, office cleaning is one of our services." },
+    { cat: "Service", q: "What is not included?", a: "Inside cabinets, mold removal and heavy lifting are not part of the standard packages." },
+    { cat: "Service", q: "Can I add extras?", a: "Yes. Inside fridge, inside oven, windows and carpet can be added in the quote builder. Premium already includes windows and appliances." },
+    { cat: "Booking", q: "How do I book?", a: "Use the quote section to choose a service and package." },
+    { cat: "Booking", q: "Can I reschedule?", a: "yes, free rescheduling up to 24 hours before your visit." },
+    { cat: "Booking", q: "Which areas do you serve?", a: "See the Service areas page. Outside the listed areas, please contact us first." },
+    { cat: "Pricing", q: "What do packages cost?", a: "Prices start at $49 per visit. See the Packages section." },
+    { cat: "Pricing", q: "Is the quote free?", a: "Yes, the quote is free." },
+    { cat: "Pricing", q: "Do you offer recurring discounts?", a: "Monthly visits get 10% off and weekly visits 20% off the cleaning price, not extras." },
+    { cat: "Policy", q: "What is the cancellation policy?", a: "free cancellation up to 24 hours before your visit." },
+    { cat: "Policy", q: "Do you take payments here?", a: "No. This is a demo website and does not collect payments or personal data." },
+];

@@ -6,6 +6,8 @@ const explore = [
     ["Our work", "/#work"],
     ["Packages", "/#packages"],
     ["Service areas", "/service-areas"],
+    ["FAQ", "/#faq"],
+    ["Cancellation policy", "/contact#policy"],
     ["Contact", "/contact"],
 ];
 
@@ -20,7 +22,7 @@ function Arrow({ className = "" }: { className?: string }) {
 
 export default function Footer() {
     const link = "inline-block py-1.5 text-gray-600 transition hover:translate-x-1 hover:text-brand";
-    const heading = "mb-3 text-xs uppercase tracking-widest text-gray-400";
+    const heading = "mb-3 text-xs uppercase tracking-widest text-gray-600";
 
     return (
         <footer className="overflow-hidden border-t border-gray-200 bg-white px-4 pt-12 text-[#12302f] sm:px-6 md:pt-16 lg:px-8">
@@ -61,8 +63,8 @@ export default function Footer() {
                 </p>
 
                 {/* mobile par extra bottom space, taaki floating buttons text ko na dhakein */}
-                <p className="border-t border-gray-200 pb-36 pt-6 text-center text-xs text-gray-400 sm:pb-6">
-                    © 2026 {site.name} · Demo website with fictional business details
+                <p className="border-t border-gray-200 pb-36 pt-6 text-center text-xs text-gray-600 sm:pb-6">
+                    © 2026 {site.name}
                 </p>
             </div>
         </footer>

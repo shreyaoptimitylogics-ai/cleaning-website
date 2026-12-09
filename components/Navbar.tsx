@@ -6,6 +6,8 @@ const links = [
     { id: "services", label: "Services" },
     { id: "work", label: "Work" },
     { id: "packages", label: "Packages" },
+    { id: "about", label: "About" },
+    { id: "faq", label: "FAQ" },
 ];
 
 function Arrow() {
@@ -40,6 +42,12 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
 
+    useEffect(() => {
+        const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+        window.addEventListener("keydown", k);
+        return () => window.removeEventListener("keydown", k);
+    }, []);
+
     return (
         <header className={`fixed inset-x-0 z-50 px-3 transition-all duration-500 ${scrolled ? "top-2" : "top-3 sm:top-5"}`}>
             <div className="fixed inset-x-0 top-0 h-1 bg-gradient-to-r from-mint to-cyan-300" style={{ width: `${progress}%` }} />
@@ -51,32 +59,34 @@ export default function Navbar() {
                         <span className="truncate">{site.name}</span>
                     </a>
 
-                    <div className="hidden shrink-0 items-center gap-1 text-sm lg:flex">
+                    <div className="hidden shrink-0 items-center gap-1 text-sm xl:flex">
                         {links.map((l) => (
-                            <a key={l.id} href={`/#${l.id}`}
+                            <a key={l.id} href={`/#${l.id}`} aria-current={active === l.id ? "true" : undefined}
                                className={`rounded-full px-3 py-2 transition ${active === l.id ? "bg-brand text-white" : "text-brand hover:bg-emerald-100"}`}>
                                 {l.label}
                             </a>
                         ))}
                         <a href="/service-areas" className="rounded-full px-3 py-2 text-brand transition hover:bg-emerald-100">Areas</a>
+                        <a href="/contact" className="rounded-full px-3 py-2 text-brand transition hover:bg-emerald-100">Contact</a>
                         <a href="/#quote" className="group ml-2 inline-flex items-center gap-2 rounded-full bg-mint px-5 py-2.5 font-semibold text-brand transition hover:scale-105 hover:shadow-lg">
                             Free Quote <Arrow />
                         </a>
                     </div>
 
-                    <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}
-                            className="relative h-10 w-10 shrink-0 rounded-full bg-brand lg:hidden">
+                    <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} aria-controls="mobile-menu"
+                            className="relative h-10 w-10 shrink-0 rounded-full bg-brand xl:hidden">
                         <span className={`absolute left-2.5 h-0.5 w-5 bg-white transition-all ${open ? "top-5 rotate-45" : "top-4"}`} />
                         <span className={`absolute left-2.5 h-0.5 w-5 bg-white transition-all ${open ? "top-5 -rotate-45" : "top-6"}`} />
                     </button>
                 </div>
 
-                <div className={`grid transition-all duration-500 lg:hidden ${open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
+                <div id="mobile-menu" className={`grid transition-all duration-500 xl:hidden ${open ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
                     <div className="overflow-hidden">
-                        <div className="flex max-h-[calc(100svh-6rem)] flex-col gap-2 overflow-y-auto p-4">
+                        <div data-lenis-prevent className="flex max-h-[calc(100svh-6rem)] flex-col gap-2 overflow-y-auto p-4">
                             {[
                                 ...links.map((l) => ({ href: `/#${l.id}`, label: l.label })),
                                 { href: "/service-areas", label: "Areas" },
+                                { href: "/contact", label: "Contact" },
                                 { href: "/#quote", label: "Free Quote" },
                             ].map((l) => (
                                 <a key={l.href} href={l.href} onClick={() => setOpen(false)}

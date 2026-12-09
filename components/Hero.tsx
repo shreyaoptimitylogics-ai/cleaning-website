@@ -88,7 +88,7 @@ export default function Hero() {
         >
             <img
                 src="/images/woman-cleaning-bright-window-interior.webp"
-                alt=""
+                alt={site.services[3].imageAlt}
                 fetchPriority="high"
                 className="absolute inset-0 h-full w-full object-cover object-[70%_center] md:object-center"
             />
@@ -96,14 +96,21 @@ export default function Hero() {
             <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
 
             <div className="relative mx-auto w-full max-w-6xl px-4 pb-36 pt-16 sm:px-6 sm:py-20 lg:px-8 [text-shadow:0_2px_20px_rgba(0,0,0,.7)]">
-                <p className="hero-item mb-5 inline-flex items-center gap-2 rounded-full border border-mint/40 bg-black/40 px-3 py-2 text-xs text-mint motion-reduce:hidden sm:px-4 sm:text-sm">
-                    <img src="/svg/sparkle.svg" alt="" width="15" height="15" className="shrink-0" />
-                    Wipe the screen to see the shine
-                </p>
+                <p className="hero-item mb-2 text-sm font-semibold uppercase tracking-widest text-mint">{site.name}</p>
+                <div className="hero-item mb-5 flex flex-wrap items-center gap-2">
+                    <p className="inline-flex items-center gap-2 rounded-full border border-mint/40 bg-black/40 px-3 py-2 text-xs text-mint motion-reduce:hidden sm:px-4 sm:text-sm">
+                        <img src="/svg/sparkle.svg" alt="" width="15" height="15" className="shrink-0" />
+                        Wipe the screen to see the shine
+                    </p>
+                    <button type="button" onClick={() => { const c = canvasRef.current; c?.getContext("2d")?.clearRect(0, 0, c.width, c.height); }}
+                            className="rounded-full border border-white/40 bg-black/40 px-3 py-2 text-xs motion-reduce:hidden sm:px-4 sm:text-sm">
+                        Clear the glass
+                    </button>
+                </div>
 
-                <h1 className="max-w-3xl text-4xl leading-tight sm:text-5xl md:text-6xl lg:text-7xl font-[family-name:var(--font-head)]">
+                <h1 aria-label={site.headline} className="max-w-3xl text-4xl leading-tight sm:text-5xl md:text-6xl lg:text-7xl font-[family-name:var(--font-head)]">
                     {site.headline.split(" ").map((w, i) => (
-                        <span key={i} className="mr-[0.25em] inline-block overflow-hidden pb-1 align-bottom">
+                        <span key={i} aria-hidden="true" className="mr-[0.25em] inline-block overflow-hidden pb-1 align-bottom">
                             <span className="word inline-block">{w}</span>
                         </span>
                     ))}
